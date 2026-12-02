@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f8f3ec">
+    <title>Calendrier des retraits — Au Bon Fournil</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/calendar.js" defer></script>
+  </head>
+  <body class="calendar-body">
+    <header class="site-header calendar-header">
+      <a class="brand" href="/" aria-label="Au Bon Fournil, accueil">
+        <span class="brand-mark" aria-hidden="true">✳</span>
+        <span class="brand-copy">
+          <strong>Au Bon Fournil</strong>
+          <small>BOULANGERIE ARTISANALE</small>
+        </span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="/">Réservations</a>
+        <a class="active" href="/calendar.html" aria-current="page">Planning atelier</a>
+      </nav>
+    </header>
+    <main class="calendar-page">
+      <div class="calendar-hero">
+        <div>
+          <p class="eyebrow">Espace boulangerie</p>
+          <h1>Planning des réservations</h1>
+          <p>Consultez les créneaux de retrait et préparez les commandes de la semaine dans votre atelier.</p>
+        </div>
+        <p class="calendar-motto" aria-hidden="true">Des commandes préparées<br>avec soin, chaque jour.</p>
+      </div>
+      <p class="calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+      <button class="calendar-retry" id="retry-week" type="button" hidden>Réessayer</button>
+      <div class="calendar-layout">
+        <aside class="calendar-sidebar" aria-label="Résumé de la semaine">
+          <div class="calendar-panel calendar-week-panel">
+            <h2>Semaine du</h2>
+            <div class="calendar-controls" aria-label="Navigation entre les semaines">
+              <button id="previous-week" type="button" aria-label="Semaine précédente" disabled>‹</button>
+              <p class="calendar-week" id="calendar-week"></p>
+              <button id="next-week" type="button" aria-label="Semaine suivante" disabled>›</button>
+            </div>
+          </div>
+          <div class="calendar-panel calendar-stat">
+            <span class="calendar-stat-icon" aria-hidden="true">♧</span>
+            <div><strong id="weekly-reservations">—</strong><span>réservations<br>cette semaine</span></div>
+          </div>
+          <div class="calendar-panel calendar-stat">
+            <span class="calendar-stat-icon" aria-hidden="true">◈</span>
+            <div><strong id="weekly-items">—</strong><span>produits<br>à préparer</span></div>
+          </div>
+          <p class="calendar-sidebar-note">Les réservations affichées correspondent aux retraits prévus en boutique.</p>
+        </aside>
+        <section class="calendar-panel calendar-schedule" aria-label="Planning hebdomadaire des retraits">
+          <p class="calendar-scroll-hint">Faites défiler le planning horizontalement pour voir tous les jours.</p>
+          <div class="calendar-table-scroll" tabindex="0" role="region" aria-label="Planning des retraits, défilement horizontal">
+            <div id="calendar-days"></div>
+          </div>
+        </section>
+        <aside class="calendar-panel calendar-details" aria-labelledby="calendar-details-title">
+          <h2 id="calendar-details-title"><span class="calendar-details-icon" aria-hidden="true">♧</span>Détail de la réservation</h2>
+          <div id="reservation-detail" aria-live="polite">
+            <p class="calendar-detail-placeholder">Sélectionnez une réservation dans le planning pour consulter son détail.</p>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>Fait avec soin, chaque jour, dans notre boulangerie.</footer>
+  </body>
+</html>
