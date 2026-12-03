@@ -32,6 +32,20 @@
         <p class="calendar-motto" aria-hidden="true">Des commandes préparées<br>avec soin, chaque jour.</p>
       </div>
       <p class="calendar-status" id="calendar-status" role="status" aria-live="polite"></p>
+      <div class="employee-auth" id="employee-auth">
+        <form id="employee-login" class="employee-login">
+          <label for="employee-username">Nom d’utilisateur</label>
+          <input id="employee-username" name="username" autocomplete="username" required>
+          <label for="employee-password">Mot de passe</label>
+          <input id="employee-password" name="password" type="password" autocomplete="current-password" required>
+          <button type="submit">Se connecter</button>
+          <p id="employee-login-status" role="status" aria-live="polite"></p>
+        </form>
+        <div id="employee-connected" hidden>
+          <span id="employee-name"></span>
+          <button id="employee-logout" type="button">Se déconnecter</button>
+        </div>
+      </div>
       <button class="calendar-retry" id="retry-week" type="button" hidden>Réessayer</button>
       <div class="calendar-layout">
         <aside class="calendar-sidebar" aria-label="Résumé de la semaine">

@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { after, before, test } from 'node:test';
-import app from '../src/app.js';
+import { after, before, beforeEach, test } from 'node:test';
 import { getWeekInfo } from '../src/services/calendarDates.js';
+
+process.env.DATABASE_PATH = ':memory:';
+const { default: app } = await import('../src/app.js');
+const { database } = await import('../src/database/database.js');
 
 let server;
 let baseUrl;
@@ -10,6 +13,10 @@ before(async () => {
   server = app.listen(0);
   await new Promise((resolve) => server.once('listening', resolve));
   baseUrl = `http://127.0.0.1:${server.address().port}`;
+});
+
+beforeEach(() => {
+  database.exec('DELETE FROM reservation_items; DELETE FROM reservations;');
 });
 
 after(async () => {
@@ -137,8 +144,10 @@ test('lists the current week with separate, sorted minimal pickup details', asyn
   const entries = result.reservations.filter((entry) => entry.customer.firstName.startsWith('Calendrier'));
   assert.deepEqual(entries.map((entry) => entry.customer.firstName), ['CalendrierClaire', 'CalendrierAlice', 'CalendrierBob']);
   assert.deepEqual(entries[1], {
+    id: entries[1].id,
     pickupDate: first.pickupDate,
     pickupTime: first.pickupTime,
+    status: 'À préparer',
     customer: { firstName: 'CalendrierAlice', lastName: first.customer.lastName },
     items: first.items
   });

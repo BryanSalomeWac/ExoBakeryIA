@@ -6,7 +6,7 @@
 Le produit sert à réserver des pains au chocolat et des croissants pour un retrait en boutique. Toute proposition doit rester dans le périmètre du backend de réservation et du formulaire frontend, sauf évolution explicitement demandée.
 
 ### II. Simplicité et architecture existante
-Utiliser Node.js 20+, Express et les modules ES côté serveur, puis HTML, CSS et JavaScript vanilla côté client. Le frontend reste servi par Express. Garder `src/app.js` importable sans démarrer le serveur; `app.listen()` appartient à `src/server.js`. La persistance reste en mémoire, sans base de données ni dépendances superflues.
+Utiliser Node.js 20+, Express et les modules ES côté serveur, puis HTML, CSS et JavaScript vanilla côté client. Le frontend reste servi par Express. Garder `src/app.js` importable sans démarrer le serveur; `app.listen()` appartient à `src/server.js`. Les données persistantes utilisent SQLite avec une dépendance compatible Node.js 20+; toute dépendance doit être justifiée par une exigence documentée.
 
 ### III. Validation et robustesse
 Valider les données côté navigateur pour l'expérience utilisateur et côté serveur pour la sécurité. Rejeter les types invalides, les champs inattendus et les valeurs hors règles. Ne jamais exposer de traces d'erreur internes dans les réponses HTTP.

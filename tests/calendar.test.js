@@ -38,7 +38,7 @@ function week(start, current = '2026-12-07') {
 }
 
 function setup(mobile = false) {
-  const elements = Object.fromEntries(['calendar-days', 'calendar-week', 'calendar-status', 'previous-week', 'next-week', 'retry-week', 'weekly-reservations', 'weekly-items', 'reservation-detail']
+  const elements = Object.fromEntries(['calendar-days', 'calendar-week', 'calendar-status', 'previous-week', 'next-week', 'retry-week', 'weekly-reservations', 'weekly-items', 'reservation-detail', 'employee-login', 'employee-connected', 'employee-name', 'employee-login-status', 'employee-logout']
     .map((id) => [id, new Element()]));
   const listeners = {};
   const requests = [];
@@ -50,7 +50,12 @@ function setup(mobile = false) {
     createElement: (tagName) => new Element(tagName),
     addEventListener: (type, handler) => { listeners[type] = handler; }
   };
-  const fetch = (url) => new Promise((resolve) => requests.push({ url, resolve }));
+  const fetch = (url) => {
+    if (url === '/api/auth/me') {
+      return Promise.resolve(response({ errors: ['Authentification requise.'] }, 401));
+    }
+    return new Promise((resolve) => requests.push({ url, resolve }));
+  };
   runInNewContext(readFileSync(new URL('../public/calendar.js', import.meta.url), 'utf8'), {
     document, fetch, Date, Intl, console, window: { matchMedia: () => ({ matches: mobile }) },
     setTimeout: (callback) => { timers.set(++timerId, callback); return timerId; },

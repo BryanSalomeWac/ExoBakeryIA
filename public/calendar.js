@@ -16,6 +16,53 @@ const productNames = {
   'pain-au-chocolat': 'Pain au chocolat',
   croissant: 'Croissant'
 };
+const allowedStatuses = ['À préparer', 'En préparation', 'Prête', 'Retirée', 'Annulée'];
+let employee = null;
+
+async function refreshEmployee() {
+  try {
+    const response = await fetch('/api/auth/me');
+    employee = response.ok ? await response.json() : null;
+  } catch {
+    employee = null;
+  }
+  const loginForm = document.querySelector('#employee-login');
+  const connected = document.querySelector('#employee-connected');
+  loginForm.hidden = Boolean(employee);
+  connected.hidden = !employee;
+  if (employee) document.querySelector('#employee-name').textContent = employee.username;
+  // Pas de rechargement automatique ici : loadWeek reste maître des réponses calendrier.
+}
+
+document.querySelector('#employee-login').addEventListener('submit', async (event) => {
+  event.preventEvent?.();
+  event.preventDefault();
+  const statusElement = document.querySelector('#employee-login-status');
+  const form = event.currentTarget;
+  const formData = new FormData(form);
+  statusElement.textContent = '';
+  const response = await fetch('/api/auth/login', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      username: formData.get('username'),
+      password: formData.get('password')
+    })
+  });
+  if (!response.ok) {
+    statusElement.textContent = 'Identifiants invalides.';
+    return;
+  }
+  form.reset();
+  await refreshEmployee();
+  loadWeek(selectedWeek);
+});
+
+document.querySelector('#employee-logout').addEventListener('click', async () => {
+  await fetch('/api/auth/logout', { method: 'POST' });
+  await refreshEmployee();
+  loadWeek(selectedWeek);
+});
 const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
   weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'
 });
@@ -82,6 +129,37 @@ function showDetail(reservation, card) {
     products.append(item);
   }
   content.append(name, date, time, title, products);
+  if (employee) {
+    const statusLabel = document.createElement('label');
+    statusLabel.textContent = 'Statut de la commande';
+    const statusSelect = document.createElement('select');
+    for (const value of allowedStatuses) {
+      const option = document.createElement('option');
+      option.value = value;
+      option.textContent = value;
+      option.selected = value === (reservation.status || 'À préparer');
+      statusSelect.append(option);
+    }
+    statusSelect.addEventListener('change', async () => {
+      const response = await fetch(`/api/reservations/${encodeURIComponent(reservation.id)}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: statusSelect.value })
+      });
+      if (!response.ok) {
+        statusSelect.setCustomValidity('Modification du statut impossible.');
+        return;
+      }
+      const updated = await response.json();
+      reservation.status = updated.status;
+      loadWeek(selectedWeek);
+    });
+    content.append(statusLabel, statusSelect);
+  } else {
+    const state = document.createElement('p');
+    state.textContent = `Statut : ${reservation.status || 'À préparer'}`;
+    content.append(state);
+  }
   detail.replaceChildren(content);
   if (window.matchMedia('(max-width: 700px)').matches) {
     detail.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -227,3 +305,4 @@ document.addEventListener('visibilitychange', () => {
 });
 
 loadWeek();
+refreshEmployee();

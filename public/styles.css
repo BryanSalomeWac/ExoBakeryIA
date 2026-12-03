@@ -90,6 +90,39 @@ nav a.active::after {
   content: "";
 }
 
+.employee-auth {
+  display: flex;
+  justify-content: flex-end;
+  margin: 12px 0;
+  color: var(--brown);
+}
+
+.employee-login {
+  display: grid;
+  grid-template-columns: auto minmax(140px, 200px) auto minmax(140px, 200px) auto;
+  align-items: end;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.employee-login label { margin-right: 4px; }
+.employee-login input, .employee-login button, .employee-auth button,
+.calendar-detail-content select {
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  padding: 0 10px;
+}
+.employee-login button, #employee-logout {
+  background: var(--brown);
+  color: white;
+  cursor: pointer;
+}
+.employee-login p { grid-column: 1 / -1; margin: 0; color: #a04438; }
+#employee-connected { display:flex; align-items:center; gap:10px; }
+#employee-connected[hidden] { display:none; }
+
 main {
   width: min(1240px, 92%);
   margin: 0 auto;
